@@ -27,10 +27,11 @@ export async function POST(req: NextRequest) {
 
     const summary = await generateSafePatientSummaryAI(patient, labResults);
     return NextResponse.json({ summary });
-  } catch (error: any) {
-    console.error("[API/summarize] Error generating summary:", error);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error("[API/summarize] Error generating summary:", message);
     return NextResponse.json(
-      { error: "Failed to generate patient summary: " + (error.message || "Unknown error") },
+      { error: "Failed to generate patient summary: " + message },
       { status: 500 }
     );
   }

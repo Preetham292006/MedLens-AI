@@ -5,6 +5,7 @@ import { PatientIntake, LabResult, PatientSummary } from "@/lib/types";
 import { BLANK_PATIENT } from "@/lib/mockData";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { Header } from "@/components/Header";
+import { IntroSplash } from "@/components/IntroSplash";
 import { PatientIntakeForm } from "@/components/PatientIntakeForm";
 import { ReportUploader } from "@/components/ReportUploader";
 import { ResultsTable } from "@/components/ResultsTable";
@@ -15,6 +16,9 @@ import { SideBySideViewer } from "@/components/SideBySideViewer";
 import { AlertCircle, X } from "lucide-react";
 
 export default function MedLensDashboard() {
+  // 0. Dynamic Launch Animation State (Plays on initial site open)
+  const [showIntro, setShowIntro] = useState<boolean>(true);
+
   // 1. Patient Intake State (Blank clean initial state)
   const [patient, setPatient] = useState<PatientIntake>(BLANK_PATIENT);
 
@@ -112,9 +116,10 @@ export default function MedLensDashboard() {
       if (extracted.length > 0) {
         generateSummaryInternal(patient, extracted);
       }
-    } catch (err: any) {
-      console.error("[Dashboard] Extraction error:", err);
-      setExtractError(err.message || "Failed to extract medical document.");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to extract medical document.";
+      console.error("[Dashboard] Extraction error:", message);
+      setExtractError(message);
     } finally {
       setIsExtracting(false);
     }
@@ -154,9 +159,11 @@ export default function MedLensDashboard() {
         throw new Error("Unable to parse summary response.");
       }
       setSummary(data.summary);
-    } catch (err: any) {
-      console.error("[Dashboard] Summary error:", err);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Summary generation error.";
+      console.error("[Dashboard] Summary error:", message);
     } finally {
+      setIsExtracting(false);
       setIsSummarizing(false);
     }
   };
@@ -194,6 +201,9 @@ export default function MedLensDashboard() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-100/60">
+      {/* 0. Dynamic MEDLENS Launch Animation */}
+      {showIntro && <IntroSplash onComplete={() => setShowIntro(false)} />}
+
       {/* 1. Clinical Safety Disclaimer Header */}
       <DisclaimerBanner />
 
@@ -202,6 +212,7 @@ export default function MedLensDashboard() {
         activePatientName={patient.fullName}
         onPrint={handlePrint}
         onReset={handleReset}
+        onReplayIntro={() => setShowIntro(true)}
       />
 
       {/* Main Clinical Workspace */}
@@ -302,4 +313,3 @@ export default function MedLensDashboard() {
     </div>
   );
 }
-

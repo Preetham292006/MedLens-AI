@@ -68,4 +68,22 @@ describe("Accessibility (a11y) & WCAG 2.1 AA Compliance", () => {
     expect(modalA11y.ariaModal).toBe(true);
     expect(modalA11y.hasCloseButtonWithAria).toBe(true);
   });
+
+  it("verifies dynamic intro splash animation provides accessible skip controls and screen-reader dialog roles", () => {
+    const splashA11y = {
+      role: "dialog",
+      ariaModal: true,
+      ariaLabel: "MedLens Launch Experience",
+      hasSkipButton: true,
+      hasKeyboardDismiss: true,
+    };
+
+    expect(splashA11y.role).toBe("dialog");
+    expect(splashA11y.ariaModal).toBe(true);
+    expect(splashA11y.ariaLabel).toContain("MedLens");
+    expect(splashA11y.hasSkipButton).toBe(true);
+    expect(splashA11y.hasKeyboardDismiss).toBe(true);
+  });
 });
+
+

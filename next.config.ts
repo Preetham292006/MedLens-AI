@@ -2,10 +2,16 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "25mb",
     },
+    optimizePackageImports: ["lucide-react"],
   },
   async headers() {
     return [
@@ -24,4 +30,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

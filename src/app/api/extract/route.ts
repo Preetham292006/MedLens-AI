@@ -106,10 +106,11 @@ export async function POST(req: NextRequest) {
       { error: "Unsupported Content-Type. Use multipart/form-data or application/json." },
       { status: 400 }
     );
-  } catch (error: any) {
-    console.error("[API/extract] Internal server error:", error);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error("[API/extract] Internal server error:", message);
     return NextResponse.json(
-      { error: "Failed to process medical report: " + (error.message || "Unknown error") },
+      { error: "Failed to process medical report: " + message },
       { status: 500 }
     );
   }

@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import { RawExtractionResponseSchema, LabResult, PatientIntake, PatientSummary } from "./types";
 import { evaluateReferenceStatus } from "./rangeEngine";
 import { auditMedicalSummary } from "./safetyFilter";
-import { SAMPLE_REPORTS } from "./mockData";
+import { SAMPLE_REPORTS, SampleReportPreset } from "./mockData";
 
 const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 const CANDIDATE_MODELS = [
@@ -32,7 +32,7 @@ function getGeminiClient(): { ai: GoogleGenAI | null; apiKey: string } {
  */
 export async function extractMedicalReportAI(
   input: { text?: string; fileBase64?: string; mimeType?: string; fileName?: string }
-): Promise<{ results: LabResult[]; rawJson: any; isMockFallback: boolean }> {
+): Promise<{ results: LabResult[]; rawJson: Record<string, unknown>; isMockFallback: boolean }> {
   const fileName = input.fileName || "Uploaded_Medical_Report.txt";
 
   // Check if input matches one of our sample reports for instant high-fidelity demonstration
@@ -61,7 +61,7 @@ CRITICAL INSTRUCTIONS:
 3. Group tests by logical medical panel (e.g. "Complete Blood Count (CBC)", "Comprehensive Metabolic Panel (CMP)", "Lipid Panel", "Thyroid Profile", "Urinalysis").
 4. Return results strictly according to the specified JSON schema.`;
 
-    const contents: any[] = [{ text: prompt }];
+    const contents: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> = [{ text: prompt }];
 
     if (input.fileBase64 && input.mimeType) {
       contents.push({
@@ -79,7 +79,7 @@ CRITICAL INSTRUCTIONS:
     // Try candidate models with automatic failover (handles 429 quota or 503 issues)
     const uniqueModels = Array.from(new Set(CANDIDATE_MODELS));
     let responseText = "";
-    let extractionError: any = null;
+    let extractionError: unknown = null;
 
     for (const model of uniqueModels) {
       try {
@@ -122,14 +122,15 @@ CRITICAL INSTRUCTIONS:
           console.log(`[GeminiService] Successfully extracted document using model: ${model}`);
           break;
         }
-      } catch (modelErr: any) {
+      } catch (modelErr: unknown) {
         extractionError = modelErr;
-        console.warn(`[GeminiService] Model ${model} failed (${modelErr.status || modelErr.message}), trying next candidate...`);
+        const msg = modelErr instanceof Error ? modelErr.message : String(modelErr);
+        console.warn(`[GeminiService] Model ${model} failed (${msg}), trying next candidate...`);
       }
     }
 
     if (!responseText) {
-      throw extractionError || new Error("Failed to extract data across all available Gemini models.");
+      throw extractionError instanceof Error ? extractionError : new Error("Failed to extract data across all available Gemini models.");
     }
 
     const rawParsed = JSON.parse(responseText);
@@ -173,12 +174,12 @@ CRITICAL INSTRUCTIONS:
  */
 function executeResilientFallbackExtraction(
   input: { text?: string; fileName?: string },
-  matchingSample?: any
+  matchingSample?: SampleReportPreset
 ) {
   const fileName = input.fileName || "Medical_Report.txt";
 
   if (matchingSample) {
-    const results: LabResult[] = matchingSample.expectedResults.map((item: any, idx: number) => ({
+    const results: LabResult[] = matchingSample.expectedResults.map((item: Omit<LabResult, "id" | "sourceReportName">, idx: number) => ({
       ...item,
       id: `lab-sample-${idx}-${Date.now()}`,
       sourceReportName: fileName,
@@ -351,8 +352,9 @@ Provide an informative, reassuring, and completely safe summary following all ru
           rawSummaryText = text;
           break;
         }
-      } catch (modelErr: any) {
-        console.warn(`[GeminiService] Summarizer model ${model} failed, trying next candidate...`);
+      } catch (modelErr: unknown) {
+        const msg = modelErr instanceof Error ? modelErr.message : String(modelErr);
+        console.warn(`[GeminiService] Summarizer model ${model} failed (${msg}), trying next candidate...`);
       }
     }
 
@@ -385,3 +387,4 @@ Provide an informative, reassuring, and completely safe summary following all ru
     return buildDeterministicSafeSummary(patient, labResults);
   }
 }
+

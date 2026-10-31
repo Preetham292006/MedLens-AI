@@ -68,3 +68,4 @@ describe("Application Security & Defensive Hardening", () => {
     expect(sanitizedText).not.toContain("</script>");
   });
 });
+
