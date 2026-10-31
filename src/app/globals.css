@@ -52,4 +52,18 @@ body {
   }
 }
 
-
+/* Subtle Entry Shimmer Bar on Top of Navigation */
+@keyframes entryShimmer {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}

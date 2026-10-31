@@ -18,6 +18,7 @@ import { AlertCircle, X } from "lucide-react";
 export default function MedLensDashboard() {
   // 0. Dynamic Launch Animation State (Plays on initial site open)
   const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [hasEntered, setHasEntered] = useState<boolean>(false);
 
   // 1. Patient Intake State (Blank clean initial state)
   const [patient, setPatient] = useState<PatientIntake>(BLANK_PATIENT);
@@ -200,116 +201,144 @@ export default function MedLensDashboard() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-100/60">
-      {/* 0. Dynamic MEDLENS Launch Animation */}
-      {showIntro && <IntroSplash onComplete={() => setShowIntro(false)} />}
+    <div className="min-h-screen flex flex-col bg-slate-100/60 relative overflow-x-hidden">
+      {/* 0. Dynamic MEDLENS Launch Animation with Optical Iris Transition */}
+      {showIntro && (
+        <IntroSplash
+          onTransitionStart={() => setHasEntered(true)}
+          onComplete={() => {
+            setShowIntro(false);
+            setHasEntered(true);
+          }}
+        />
+      )}
 
-      {/* 1. Clinical Safety Disclaimer Header */}
-      <DisclaimerBanner />
+      {/* Optical Transition Entry Shimmer Ray */}
+      {hasEntered && (
+        <div
+          key="entry-shimmer"
+          className="fixed top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-[entryShimmer_2s_ease-out_forwards] pointer-events-none z-40 shadow-[0_0_15px_#38bdf8]"
+        />
+      )}
 
-      {/* 2. Main Navigation Header */}
-      <Header
-        activePatientName={patient.fullName}
-        onPrint={handlePrint}
-        onReset={handleReset}
-        onReplayIntro={() => setShowIntro(true)}
-      />
+      {/* Main App Container with Cinematic Entrance Glide */}
+      <div
+        className={`flex-1 flex flex-col transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          !hasEntered && showIntro
+            ? "opacity-0 scale-[0.985] -translate-y-2 blur-[2px] pointer-events-none"
+            : "opacity-100 scale-100 translate-y-0 blur-0"
+        }`}
+      >
+        {/* 1. Clinical Safety Disclaimer Header */}
+        <DisclaimerBanner />
 
-      {/* Main Clinical Workspace */}
-      <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Document Ingestion Error Notification */}
-        {extractError && (
-          <div
-            role="alert"
-            className="p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center justify-between text-xs text-red-800 shadow-2xs animate-in fade-in duration-150"
-          >
-            <div className="flex items-center gap-2.5">
-              <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
-              <span>
-                <strong>Document Ingestion Notice:</strong> {extractError}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setExtractError(null)}
-              aria-label="Dismiss error notice"
-              className="p-1 rounded-md text-red-500 hover:text-red-800 hover:bg-red-100 transition"
+        {/* 2. Main Navigation Header */}
+        <Header
+          activePatientName={patient.fullName}
+          onPrint={handlePrint}
+          onReset={handleReset}
+          onReplayIntro={() => {
+            setHasEntered(false);
+            setShowIntro(true);
+          }}
+        />
+
+        {/* Main Clinical Workspace */}
+        <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          {/* Document Ingestion Error Notification */}
+          {extractError && (
+            <div
+              role="alert"
+              className="p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center justify-between text-xs text-red-800 shadow-2xs animate-in fade-in duration-150"
             >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+              <div className="flex items-center gap-2.5">
+                <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <span>
+                  <strong>Document Ingestion Notice:</strong> {extractError}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExtractError(null)}
+                aria-label="Dismiss error notice"
+                className="p-1 rounded-md text-red-500 hover:text-red-800 hover:bg-red-100 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
 
-        {/* Step 1: Patient Information Intake */}
-        <section aria-labelledby="section-intake">
-          <PatientIntakeForm patient={patient} onChange={setPatient} />
-        </section>
+          {/* Step 1: Patient Information Intake */}
+          <section aria-labelledby="section-intake">
+            <PatientIntakeForm patient={patient} onChange={setPatient} />
+          </section>
 
-        {/* Step 2: Medical Report Ingestion */}
-        <section aria-labelledby="section-upload">
-          <ReportUploader
-            onExtract={handleExtract}
-            isLoading={isExtracting}
-            hasResults={labResults.length > 0}
-            resultCount={labResults.length}
-          />
-        </section>
-
-        {/* Step 3: Structured Medical Record Matrix */}
-        {labResults.length > 0 && (
-          <section id="section-results" aria-labelledby="section-results" className="space-y-3">
-            {/* Optional Side-by-Side Source Split Viewer */}
-            <SideBySideViewer
-              sourceText={sourceReportText}
-              sourceFileName={sourceReportName}
-              results={labResults}
-              isOpen={isSideBySideOpen}
-              onToggle={() => setIsSideBySideOpen(!isSideBySideOpen)}
-            />
-
-            <ResultsTable
-              results={labResults}
-              onEditItem={(item) => setEditingItem(item)}
-              onInspectItem={(item) => setInspectingItem(item)}
+          {/* Step 2: Medical Report Ingestion */}
+          <section aria-labelledby="section-upload">
+            <ReportUploader
+              onExtract={handleExtract}
+              isLoading={isExtracting}
+              hasResults={labResults.length > 0}
+              resultCount={labResults.length}
             />
           </section>
+
+          {/* Step 3: Structured Medical Record Matrix */}
+          {labResults.length > 0 && (
+            <section id="section-results" aria-labelledby="section-results" className="space-y-3">
+              {/* Optional Side-by-Side Source Split Viewer */}
+              <SideBySideViewer
+                sourceText={sourceReportText}
+                sourceFileName={sourceReportName}
+                results={labResults}
+                isOpen={isSideBySideOpen}
+                onToggle={() => setIsSideBySideOpen(!isSideBySideOpen)}
+              />
+
+              <ResultsTable
+                results={labResults}
+                onEditItem={(item) => setEditingItem(item)}
+                onInspectItem={(item) => setInspectingItem(item)}
+              />
+            </section>
+          )}
+
+          {/* Step 4: Safe Patient Summary */}
+          <section aria-labelledby="section-summary">
+            <PatientSummaryCard
+              summary={summary}
+              onGenerate={handleGenerateSummary}
+              isLoading={isSummarizing}
+              hasResults={labResults.length > 0}
+            />
+          </section>
+        </main>
+
+        {/* Human Review & Edit Modal */}
+        {editingItem && (
+          <VerificationModal
+            item={editingItem}
+            onClose={() => setEditingItem(null)}
+            onSave={handleSaveVerifiedItem}
+          />
         )}
 
-        {/* Step 4: Safe Patient Summary */}
-        <section aria-labelledby="section-summary">
-          <PatientSummaryCard
-            summary={summary}
-            onGenerate={handleGenerateSummary}
-            isLoading={isSummarizing}
-            hasResults={labResults.length > 0}
+        {/* Source & Provenance Inspector Drawer */}
+        {inspectingItem && (
+          <ProvenanceDrawer
+            item={inspectingItem}
+            onClose={() => setInspectingItem(null)}
           />
-        </section>
-      </main>
+        )}
 
-      {/* Human Review & Edit Modal */}
-      {editingItem && (
-        <VerificationModal
-          item={editingItem}
-          onClose={() => setEditingItem(null)}
-          onSave={handleSaveVerifiedItem}
-        />
-      )}
-
-      {/* Source & Provenance Inspector Drawer */}
-      {inspectingItem && (
-        <ProvenanceDrawer
-          item={inspectingItem}
-          onClose={() => setInspectingItem(null)}
-        />
-      )}
-
-      {/* Footer */}
-      <footer className="mt-auto border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 no-print">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>MedLens Clinical Intelligence &bull; Built with Google Gemini 2.0 Flash & Next.js 15</span>
-          <span>Responsible AI &bull; Synthetic Demo Patient Mode &bull; WCAG 2.1 AA Compliant</span>
-        </div>
-      </footer>
+        {/* Footer */}
+        <footer className="mt-auto border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 no-print">
+          <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>MedLens Clinical Intelligence &bull; Built with Google Gemini 2.0 Flash & Next.js 15</span>
+            <span>Responsible AI &bull; Synthetic Demo Patient Mode &bull; WCAG 2.1 AA Compliant</span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
