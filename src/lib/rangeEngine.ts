@@ -98,8 +98,41 @@ export function evaluateReferenceStatus(
     };
   }
 
+  // Check qualitative reference bounds if value is qualitative (e.g., "Negative", "Nil", "Clear", "Normal")
+  if (numericVal === null) {
+    const valLower = rawVal.trim().toLowerCase();
+    const rangeLower = rawRange.trim().toLowerCase();
+    const expectedNormalTerms = ["negative", "nil", "absent", "non-reactive", "non reactive", "normal", "clear", "yellow", "pale yellow", "adequate"];
+    const expectedNormal = expectedNormalTerms.some((t) => rangeLower.includes(t));
+
+    if (expectedNormal) {
+      const isNormal = expectedNormalTerms.some((t) => valLower === t || valLower.includes(t));
+      if (isNormal) {
+        return {
+          status: "NORMAL",
+          normalizedRange: rawRange.trim(),
+          numericVal: null,
+        };
+      }
+      const abnormalTerms = ["positive", "reactive", "present", "cloudy", "turbid", "hazy", "trace", "1+", "2+", "3+", "4+"];
+      if (abnormalTerms.some((t) => valLower === t || valLower.includes(t))) {
+        return {
+          status: "HIGH",
+          normalizedRange: rawRange.trim(),
+          numericVal: null,
+        };
+      }
+    }
+
+    return {
+      status: "NOT_PROVIDED",
+      normalizedRange: rawRange.trim() || null,
+      numericVal,
+    };
+  }
+
   const parsedRange = parseReferenceRangeString(rawRange);
-  if (!parsedRange || numericVal === null) {
+  if (!parsedRange) {
     return {
       status: "NOT_PROVIDED",
       normalizedRange: rawRange.trim() || null,

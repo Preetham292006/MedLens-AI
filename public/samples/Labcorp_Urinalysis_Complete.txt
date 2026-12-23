@@ -1,0 +1,21 @@
+LABCORP CLINICAL URINALYSIS REPORT
+DATE: 2026-09-14 | SPECIMEN: Clean Catch Midstream Urine
+
+TEST NAME               VALUE           REFERENCE INTERVAL
+------------------------------------------------------------
+Color                   Pale Yellow     Pale Yellow / Straw
+Clarity                 Clear           Clear
+Specific Gravity        1.018           1.005 - 1.030
+pH                      6.0             5.0 - 8.0
+Protein                 Negative        Negative
+Glucose (Sugar)         Negative        Negative
+Ketones                 Negative        Negative
+Bilirubin               Negative        Negative
+Leukocyte Esterase      Negative        Negative
+Nitrite                 Negative        Negative
+
+MICROSCOPIC EXAMINATION:
+RBC                     0 - 1 /HPF      0 - 2 /HPF
+WBC (Pus Cells)         1 - 2 /HPF      0 - 5 /HPF
+Epithelial Cells        Few             Occasional
+Bacteria                None seen       None seen

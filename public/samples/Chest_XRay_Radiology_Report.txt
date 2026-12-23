@@ -1,0 +1,19 @@
+DEPARTMENT OF RADIOLOGY & DIAGNOSTIC IMAGING
+PATIENT: Synthetic Demo Patient | DATE: 2026-09-15 | ACCESSION: RAD-49021
+STUDY: CHEST 2 VIEWS (PA AND LATERAL)
+
+CLINICAL INDICATION:
+Evaluation of chronic cough and routine pre-operative clearance.
+
+TECHNIQUE:
+PA and lateral views of the chest obtained in upright inspiratory suspension.
+
+FINDINGS:
+Lungs and Pleura: The lungs are clear bilaterally without focal consolidation, pneumothorax, or pleural effusion. Bronchovascular markings are within normal limits.
+Cardiomediastinal: The cardiothoracic ratio is within normal limits (< 0.50). The aorta is normal in caliber and configuration.
+Osseous Structures: Visualized thoracic ribs, clavicles, and vertebrae demonstrate no acute displaced fracture or osteolytic lesion.
+Diaphragm and Soft Tissues: Diaphragmatic contours and costophrenic sulci are sharp.
+
+IMPRESSION:
+1. No acute cardiopulmonary disease.
+2. Clear lung fields bilaterally without acute infiltrates or pleural effusion.

@@ -1,7 +1,9 @@
+"use client";
+
 import React, { useState } from "react";
 import { PatientIntake, Medication } from "@/lib/types";
 import { SYNTHETIC_PATIENTS, BLANK_PATIENT } from "@/lib/mockData";
-import { User, Plus, Trash2, Sparkles, CheckCircle2 } from "lucide-react";
+import { User, Plus, Trash2, Sparkles, CheckCircle2, HeartPulse } from "lucide-react";
 import {
   COMMON_SYMPTOMS,
   POPULAR_SYMPTOM_QUICK_CHIPS,
@@ -101,13 +103,19 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
   const addCondition = (e: React.FormEvent) => {
     e.preventDefault();
     if (newCondition.trim()) {
-      onChange({ ...patient, existingConditions: [...patient.existingConditions, newCondition.trim()] });
+      onChange({
+        ...patient,
+        existingConditions: [...patient.existingConditions, newCondition.trim()],
+      });
       setNewCondition("");
     }
   };
 
   const removeCondition = (index: number) => {
-    onChange({ ...patient, existingConditions: patient.existingConditions.filter((_, i) => i !== index) });
+    onChange({
+      ...patient,
+      existingConditions: patient.existingConditions.filter((_, i) => i !== index),
+    });
   };
 
   const addAllergy = (e: React.FormEvent) => {
@@ -119,93 +127,100 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
   };
 
   const removeAllergy = (index: number) => {
-    onChange({ ...patient, allergies: patient.allergies.filter((_, i) => i !== index) });
+    onChange({
+      ...patient,
+      allergies: patient.allergies.filter((_, i) => i !== index),
+    });
   };
 
   const addMedication = (e: React.FormEvent) => {
     e.preventDefault();
     if (newMedName.trim()) {
-      const newMed: Medication = {
+      const med: Medication = {
         name: newMedName.trim(),
         dosage: newMedDose.trim() || undefined,
-        frequency: "As prescribed",
       };
-      onChange({ ...patient, medications: [...patient.medications, newMed] });
+      onChange({ ...patient, medications: [...patient.medications, med] });
       setNewMedName("");
       setNewMedDose("");
     }
   };
 
   const removeMedication = (index: number) => {
-    onChange({ ...patient, medications: patient.medications.filter((_, i) => i !== index) });
+    onChange({
+      ...patient,
+      medications: patient.medications.filter((_, i) => i !== index),
+    });
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      {/* Section Header */}
-      <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-sky-100 text-sky-700">
+    <div className="bg-white rounded-[22px] border border-[#E7E2DC] shadow-inner-card p-6 md:p-7 space-y-6 transition-all">
+      {/* Header and Synthetic Presets */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#E7E2DC]">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-[16px] bg-[#DDF5F7] flex items-center justify-center text-[#006C78] flex-shrink-0">
             <User className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900">1. Patient Information Intake</h2>
-            <p className="text-xs text-slate-500">Capture subjective patient demographics, symptoms, and current regimens</p>
+            <h2 id="section-intake" className="text-base font-bold text-[#30302E] tracking-tight">
+              Patient Context & Demographics
+            </h2>
+            <p className="text-xs text-[#777875] mt-0.5">
+              Demographic profile, symptoms, clinical history, and active medications
+            </p>
           </div>
         </div>
 
-        {/* 1-Click Synthetic Presets for Evaluator */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
-            Quick Presets:
-          </span>
-          <select
-            aria-label="Select synthetic patient preset"
-            value={SYNTHETIC_PATIENTS.some((p) => p.id === patient.id) ? patient.id : ""}
-            onChange={(e) => {
-              if (e.target.value === "__CLEAR__") {
-                onChange({ ...BLANK_PATIENT, id: `pat-${Date.now().toString(36)}`, createdAt: new Date().toISOString() });
-              } else if (e.target.value) {
-                handleSelectPreset(e.target.value);
-              }
-            }}
-            className="text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 shadow-2xs"
+        {/* Quick Synthetic Demo Patient Selectors */}
+        <div className="flex items-center flex-wrap gap-1.5">
+          <span className="text-[11px] font-semibold text-[#777875] mr-1">Demo Profiles:</span>
+          {SYNTHETIC_PATIENTS.map((p) => {
+            const isSelected = patient.id === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => handleSelectPreset(p.id)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                  isSelected
+                    ? "bg-[#006C78] text-white shadow-xs"
+                    : "bg-[#F1EEEA] text-[#30302E] hover:bg-[#EAE7E2]"
+                }`}
+              >
+                {p.fullName.split(" ")[0]} ({p.age})
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => onChange(BLANK_PATIENT)}
+            className="px-2.5 py-1 rounded-full text-xs font-semibold text-[#777875] hover:text-[#DC2626] hover:bg-[#F1EEEA] transition-colors"
+            title="Clear all fields"
           >
-            <option value="">
-              Select Demo Patient...
-            </option>
-            {SYNTHETIC_PATIENTS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.fullName} ({p.age}y/o, {p.sex})
-              </option>
-            ))}
-            {(patient.fullName || patient.age > 0 || patient.symptoms.length > 0) && (
-              <option value="__CLEAR__">-- Reset to Blank Form --</option>
-            )}
-          </select>
+            Clear
+          </button>
         </div>
       </div>
 
-      <div className="p-6 space-y-5 text-sm">
+      <div className="space-y-5">
         {/* Basic Demographics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="patient-name" className="block text-xs font-semibold text-slate-700 mb-1">
-              Full Name / Identifier
+            <label htmlFor="patient-name" className="block text-xs font-semibold text-[#30302E] mb-1.5">
+              Patient Full Name / ID
             </label>
             <input
               id="patient-name"
               type="text"
-              placeholder="e.g. Jane Doe or Patient ID"
+              placeholder="e.g. DUMMY-9 or Jane Doe"
               value={patient.fullName}
               onChange={(e) => onChange({ ...patient, fullName: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-white text-[#30302E] text-xs font-medium focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label htmlFor="patient-age" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="patient-age" className="block text-xs font-semibold text-[#30302E] mb-1.5">
               Age (Years)
             </label>
             <input
@@ -213,25 +228,25 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
               type="number"
               min={0}
               max={120}
-              placeholder="e.g. 34"
+              placeholder="e.g. 22"
               value={patient.age === 0 ? "" : patient.age}
               onChange={(e) => {
                 const val = e.target.value;
                 onChange({ ...patient, age: val === "" ? 0 : parseInt(val, 10) || 0 });
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-white text-[#30302E] text-xs font-medium focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label htmlFor="patient-sex" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="patient-sex" className="block text-xs font-semibold text-[#30302E] mb-1.5">
               Biological Sex
             </label>
             <select
               id="patient-sex"
               value={patient.sex || "Prefer not to say"}
-              onChange={(e) => onChange({ ...patient, sex: e.target.value as any })}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none bg-white"
+              onChange={(e) => onChange({ ...patient, sex: e.target.value as "Female" | "Male" | "Other" | "Prefer not to say" })}
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-white text-[#30302E] text-xs font-medium focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors cursor-pointer"
             >
               <option value="Prefer not to say">Prefer not to say</option>
               <option value="Female">Female</option>
@@ -244,29 +259,29 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
         {/* Symptoms & Conditions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Symptoms */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+          <div className="p-4 rounded-2xl bg-[#F8F5F1] border border-[#E7E2DC]">
+            <label className="block text-xs font-bold text-[#30302E] mb-2">
               Reported Symptoms
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2.5 min-h-[32px]">
               {patient.symptoms.map((sym, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#DDF5F7] text-[#006C78] text-xs font-medium border border-[#B8EBF1]"
                 >
                   {sym}
                   <button
                     type="button"
                     onClick={() => removeSymptom(idx)}
                     aria-label={`Remove symptom ${sym}`}
-                    className="hover:text-sky-950 p-0.5"
+                    className="hover:text-[#075B68] p-0.5"
                   >
                     &times;
                   </button>
                 </span>
               ))}
               {patient.symptoms.length === 0 && (
-                <span className="text-xs text-slate-400 italic">No symptoms entered</span>
+                <span className="text-xs text-[#777875] italic">No symptoms entered</span>
               )}
             </div>
 
@@ -315,16 +330,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                     onBlur={() => {
                       setTimeout(() => setShowSymptomSuggestions(false), 200);
                     }}
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#E7E2DC] bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none"
                   />
                   {showSymptomSuggestions && symptomSuggestions.length > 0 && (
                     <ul
                       id="symptom-suggestions-list"
                       role="listbox"
-                      className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-lg border border-sky-200 shadow-lg py-1 max-h-48 overflow-y-auto text-xs"
+                      className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-xl border border-[#E7E2DC] shadow-inner-card py-1 max-h-48 overflow-y-auto text-xs"
                     >
-                      <li className="px-2.5 py-1 text-[10px] uppercase font-bold text-slate-400 bg-slate-50 border-b border-slate-100 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-sky-600" />
+                      <li className="px-2.5 py-1 text-[10px] uppercase font-bold text-[#777875] bg-[#F8F5F1] border-b border-[#E7E2DC] flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-[#006C78]" />
                         Suggested Clinical Symptoms
                       </li>
                       {symptomSuggestions.map((suggestion, idx) => (
@@ -338,12 +353,12 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                           }}
                           className={`px-3 py-1.5 cursor-pointer flex items-center justify-between transition-colors ${
                             idx === activeSymptomIndex
-                              ? "bg-sky-100 text-sky-900 font-medium"
-                              : "hover:bg-slate-100 text-slate-700"
+                              ? "bg-[#DDF5F7] text-[#006C78] font-medium"
+                              : "hover:bg-[#F1EEEA] text-[#30302E]"
                           }`}
                         >
                           <span>{suggestion}</span>
-                          <span className="text-[10px] text-sky-600 font-semibold">+ Add</span>
+                          <span className="text-[10px] text-[#006C78] font-semibold">+ Add</span>
                         </li>
                       ))}
                     </ul>
@@ -353,16 +368,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                   type="button"
                   onClick={addSymptom}
                   aria-label="Add symptom"
-                  className="px-2.5 py-1.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg text-xs font-semibold"
+                  className="px-3 py-1.5 bg-[#006C78] text-white hover:bg-[#075B68] rounded-xl text-xs font-semibold transition-colors"
                 >
                   Add
                 </button>
               </div>
 
               {/* Quick suggestion chips */}
-              <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-500" /> Quick Add:
+              <div className="mt-2.5 pt-2 border-t border-[#E7E2DC] flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-[#777875] flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-[#006C78]" /> Quick Add:
                 </span>
                 {POPULAR_SYMPTOM_QUICK_CHIPS.filter((s) => !patient.symptoms.includes(s))
                   .slice(0, 5)
@@ -371,10 +386,10 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                       key={chip}
                       type="button"
                       onClick={() => addDirectSymptom(chip)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-sky-300 hover:bg-sky-50 text-[11px] text-slate-600 hover:text-sky-700 transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E7E2DC] hover:border-[#86DFF0] hover:bg-[#DDF5F7]/30 text-[11px] text-[#30302E] hover:text-[#006C78] transition-colors"
                       title={`Click to add ${chip}`}
                     >
-                      <Plus className="w-2.5 h-2.5 text-sky-600" />
+                      <Plus className="w-2.5 h-2.5 text-[#006C78]" />
                       {chip}
                     </button>
                   ))}
@@ -383,29 +398,29 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
           </div>
 
           {/* Existing Conditions */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+          <div className="p-4 rounded-2xl bg-[#F8F5F1] border border-[#E7E2DC]">
+            <label className="block text-xs font-bold text-[#30302E] mb-2">
               Existing Medical Conditions
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2.5 min-h-[32px]">
               {patient.existingConditions.map((cond, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1EEEA] text-[#30302E] text-xs font-medium border border-[#E7E2DC]"
                 >
                   {cond}
                   <button
                     type="button"
                     onClick={() => removeCondition(idx)}
                     aria-label={`Remove condition ${cond}`}
-                    className="hover:text-slate-950 p-0.5"
+                    className="hover:text-[#DC2626] p-0.5"
                   >
                     &times;
                   </button>
                 </span>
               ))}
               {patient.existingConditions.length === 0 && (
-                <span className="text-xs text-slate-400 italic">None reported</span>
+                <span className="text-xs text-[#777875] italic">None reported</span>
               )}
             </div>
 
@@ -454,16 +469,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                     onBlur={() => {
                       setTimeout(() => setShowConditionSuggestions(false), 200);
                     }}
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#E7E2DC] bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none"
                   />
                   {showConditionSuggestions && conditionSuggestions.length > 0 && (
                     <ul
                       id="condition-suggestions-list"
                       role="listbox"
-                      className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-lg border border-slate-300 shadow-lg py-1 max-h-48 overflow-y-auto text-xs"
+                      className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-xl border border-[#E7E2DC] shadow-inner-card py-1 max-h-48 overflow-y-auto text-xs"
                     >
-                      <li className="px-2.5 py-1 text-[10px] uppercase font-bold text-slate-400 bg-slate-50 border-b border-slate-100 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-slate-600" />
+                      <li className="px-2.5 py-1 text-[10px] uppercase font-bold text-[#777875] bg-[#F8F5F1] border-b border-[#E7E2DC] flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-[#006C78]" />
                         Suggested Conditions
                       </li>
                       {conditionSuggestions.map((suggestion, idx) => (
@@ -477,12 +492,12 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                           }}
                           className={`px-3 py-1.5 cursor-pointer flex items-center justify-between transition-colors ${
                             idx === activeConditionIndex
-                              ? "bg-slate-200 text-slate-900 font-medium"
-                              : "hover:bg-slate-100 text-slate-700"
+                              ? "bg-[#F1EEEA] text-[#006C78] font-medium"
+                              : "hover:bg-[#F1EEEA] text-[#30302E]"
                           }`}
                         >
                           <span>{suggestion}</span>
-                          <span className="text-[10px] text-slate-600 font-semibold">+ Add</span>
+                          <span className="text-[10px] text-[#006C78] font-semibold">+ Add</span>
                         </li>
                       ))}
                     </ul>
@@ -492,16 +507,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                   type="button"
                   onClick={addCondition}
                   aria-label="Add condition"
-                  className="px-2.5 py-1.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg text-xs font-semibold"
+                  className="px-3 py-1.5 bg-[#006C78] text-white hover:bg-[#075B68] rounded-xl text-xs font-semibold transition-colors"
                 >
                   Add
                 </button>
               </div>
 
               {/* Quick condition chips */}
-              <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-slate-500" /> Quick Add:
+              <div className="mt-2.5 pt-2 border-t border-[#E7E2DC] flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-[#777875] flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-[#006C78]" /> Quick Add:
                 </span>
                 {COMMON_CONDITIONS.filter((c) => !patient.existingConditions.includes(c))
                   .slice(0, 4)
@@ -510,10 +525,10 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                       key={chip}
                       type="button"
                       onClick={() => addDirectCondition(chip)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-100 text-[11px] text-slate-600 transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E7E2DC] hover:border-[#86DFF0] hover:bg-[#DDF5F7]/30 text-[11px] text-[#30302E] transition-colors"
                       title={`Click to add ${chip}`}
                     >
-                      <Plus className="w-2.5 h-2.5 text-slate-600" />
+                      <Plus className="w-2.5 h-2.5 text-[#006C78]" />
                       {chip}
                     </button>
                   ))}
@@ -525,29 +540,29 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
         {/* Allergies and Medications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Allergies */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+          <div className="p-4 rounded-2xl bg-[#F8F5F1] border border-[#E7E2DC]">
+            <label className="block text-xs font-bold text-[#30302E] mb-2">
               Known Allergies
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2.5 min-h-[32px]">
               {patient.allergies.map((allg, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFE8DE] text-[#B91C1C] text-xs font-medium border border-[#FECACA]"
                 >
                   {allg}
                   <button
                     type="button"
                     onClick={() => removeAllergy(idx)}
                     aria-label={`Remove allergy ${allg}`}
-                    className="hover:text-rose-950 p-0.5"
+                    className="hover:text-red-950 p-0.5"
                   >
                     &times;
                   </button>
                 </span>
               ))}
               {patient.allergies.length === 0 && (
-                <span className="text-xs text-slate-400 italic">No known drug allergies (NKDA)</span>
+                <span className="text-xs text-[#777875] italic">No known drug allergies (NKDA)</span>
               )}
             </div>
 
@@ -596,16 +611,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                     onBlur={() => {
                       setTimeout(() => setShowAllergySuggestions(false), 200);
                     }}
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#E7E2DC] bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none"
                   />
                   {showAllergySuggestions && allergySuggestions.length > 0 && (
                     <ul
                       id="allergy-suggestions-list"
                       role="listbox"
-                      className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-lg border border-rose-200 shadow-lg py-1 max-h-48 overflow-y-auto text-xs"
+                      className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-xl border border-[#E7E2DC] shadow-inner-card py-1 max-h-48 overflow-y-auto text-xs"
                     >
-                      <li className="px-2.5 py-1 text-[10px] uppercase font-bold text-slate-400 bg-slate-50 border-b border-slate-100 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-rose-600" />
+                      <li className="px-2.5 py-1 text-[10px] uppercase font-bold text-[#777875] bg-[#F8F5F1] border-b border-[#E7E2DC] flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-[#DC2626]" />
                         Suggested Allergies
                       </li>
                       {allergySuggestions.map((suggestion, idx) => (
@@ -619,12 +634,12 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                           }}
                           className={`px-3 py-1.5 cursor-pointer flex items-center justify-between transition-colors ${
                             idx === activeAllergyIndex
-                              ? "bg-rose-100 text-rose-900 font-medium"
-                              : "hover:bg-slate-100 text-slate-700"
+                              ? "bg-[#FFE8DE] text-[#B91C1C] font-medium"
+                              : "hover:bg-[#F1EEEA] text-[#30302E]"
                           }`}
                         >
                           <span>{suggestion}</span>
-                          <span className="text-[10px] text-rose-600 font-semibold">+ Add</span>
+                          <span className="text-[10px] text-[#DC2626] font-semibold">+ Add</span>
                         </li>
                       ))}
                     </ul>
@@ -634,16 +649,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                   type="button"
                   onClick={addAllergy}
                   aria-label="Add allergy"
-                  className="px-2.5 py-1.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg text-xs font-semibold"
+                  className="px-3 py-1.5 bg-[#006C78] text-white hover:bg-[#075B68] rounded-xl text-xs font-semibold transition-colors"
                 >
                   Add
                 </button>
               </div>
 
               {/* Quick allergy chips */}
-              <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-rose-500" /> Quick Add:
+              <div className="mt-2.5 pt-2 border-t border-[#E7E2DC] flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-[#777875] flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-[#DC2626]" /> Quick Add:
                 </span>
                 {COMMON_ALLERGIES.filter((a) => !patient.allergies.includes(a))
                   .slice(0, 4)
@@ -652,10 +667,10 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                       key={chip}
                       type="button"
                       onClick={() => addDirectAllergy(chip)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-[11px] text-slate-600 hover:text-rose-700 transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E7E2DC] hover:border-[#FECACA] hover:bg-[#FFE8DE]/40 text-[11px] text-[#30302E] hover:text-[#DC2626] transition-colors"
                       title={`Click to add ${chip}`}
                     >
-                      <Plus className="w-2.5 h-2.5 text-rose-600" />
+                      <Plus className="w-2.5 h-2.5 text-[#DC2626]" />
                       {chip}
                     </button>
                   ))}
@@ -664,24 +679,24 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
           </div>
 
           {/* Medications */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+          <div className="p-4 rounded-2xl bg-[#F8F5F1] border border-[#E7E2DC]">
+            <label className="block text-xs font-bold text-[#30302E] mb-2">
               Active Medications & Supplements
             </label>
             <div className="space-y-1.5 mb-2.5 min-h-[32px]">
               {patient.medications.map((med, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs"
+                  className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-[#E7E2DC] text-xs shadow-2xs"
                 >
-                  <span className="font-semibold text-slate-800">{med.name}</span>
+                  <span className="font-semibold text-[#30302E]">{med.name}</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-500">{med.dosage || "Dose unstated"}</span>
+                    <span className="text-[#777875] text-[11px]">{med.dosage || "Dose unstated"}</span>
                     <button
                       type="button"
                       onClick={() => removeMedication(idx)}
                       aria-label={`Remove medication ${med.name}`}
-                      className="text-slate-400 hover:text-red-600"
+                      className="text-[#777875] hover:text-[#DC2626] transition-colors p-0.5"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -689,7 +704,7 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                 </div>
               ))}
               {patient.medications.length === 0 && (
-                <span className="text-xs text-slate-400 italic">No active medications recorded</span>
+                <span className="text-xs text-[#777875] italic">No active medications recorded</span>
               )}
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -698,20 +713,20 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
                 placeholder="Medication name..."
                 value={newMedName}
                 onChange={(e) => setNewMedName(e.target.value)}
-                className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-[#E7E2DC] bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="Dosage (e.g. 500mg)..."
                 value={newMedDose}
                 onChange={(e) => setNewMedDose(e.target.value)}
-                className="w-full sm:w-32 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="w-full sm:w-32 px-2.5 py-1.5 text-xs rounded-xl border border-[#E7E2DC] bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={addMedication}
                 aria-label="Add medication"
-                className="px-3 py-1.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg text-xs font-semibold whitespace-nowrap"
+                className="px-3 py-1.5 bg-[#006C78] text-white hover:bg-[#075B68] rounded-xl text-xs font-semibold whitespace-nowrap transition-colors"
               >
                 Add
               </button>
@@ -720,17 +735,16 @@ export const PatientIntakeForm: React.FC<PatientIntakeFormProps> = ({ patient, o
         </div>
 
         {/* Clinical Intake Provenance Stamp */}
-        <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+        <div className="flex items-center justify-between pt-3 border-t border-[#E7E2DC] text-xs text-[#777875]">
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-purple-600" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 text-[#006C78]" aria-hidden="true" />
             <span>
-              Intake Data Origin: <strong className="text-purple-700">Patient Provided</strong> (Subjective clinical history)
+              Intake Data Origin: <strong className="text-[#006C78]">Patient Provided</strong> (Subjective clinical history)
             </span>
           </div>
-          <span>Created: {new Date(patient.createdAt).toLocaleDateString()}</span>
+          <span className="text-[11px]">Recorded: {new Date(patient.createdAt).toLocaleDateString()}</span>
         </div>
       </div>
     </div>
   );
 };
-

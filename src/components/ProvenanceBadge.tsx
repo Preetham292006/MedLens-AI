@@ -6,23 +6,27 @@ interface ProvenanceBadgeProps {
   tier: ProvenanceTier;
   onClick?: () => void;
   interactive?: boolean;
+  size?: "sm" | "md";
 }
 
 export const ProvenanceBadge: React.FC<ProvenanceBadgeProps> = ({
   tier,
   onClick,
   interactive = true,
+  size = "md",
 }) => {
   const config = getProvenanceConfig(tier);
   const Icon = config.icon;
+  const sizeClasses = size === "sm" ? "px-2.5 py-0.5 text-[10px]" : "px-3 py-1 text-xs";
+  const iconSize = size === "sm" ? "w-3 h-3" : "w-3.5 h-3.5";
 
   const badgeContent = (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${
+      className={`inline-flex items-center gap-1.5 rounded-full font-semibold border transition-all ${sizeClasses} ${
         config.className
-      } ${interactive ? "cursor-pointer hover:shadow-sm hover:scale-105 active:scale-95" : ""}`}
+      } ${interactive ? "cursor-pointer hover:shadow-2xs hover:scale-102 active:scale-98" : ""}`}
     >
-      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+      <Icon className={iconSize} aria-hidden="true" />
       <span>{config.label}</span>
     </span>
   );
@@ -34,7 +38,7 @@ export const ProvenanceBadge: React.FC<ProvenanceBadgeProps> = ({
         onClick={onClick}
         aria-label={`View provenance details for origin: ${config.label}`}
         title={`Origin: ${config.label}. Click to inspect source audit details.`}
-        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-full"
+        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#86DFF0] rounded-full"
       >
         {badgeContent}
       </button>
@@ -50,38 +54,37 @@ function getProvenanceConfig(tier: ProvenanceTier) {
       return {
         label: "Patient Provided",
         icon: User,
-        className: "bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100",
+        className: "bg-[#EDE9FE] text-[#4F46E5] border-[#DDD6FE] hover:bg-[#DDD6FE]/60",
       };
     case "REPORT_EXTRACTED":
       return {
         label: "Report Extracted",
         icon: FileText,
-        className: "bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100",
+        className: "bg-[#DDF5F7] text-[#006C78] border-[#B8EBF1] hover:bg-[#86DFF0]/30",
       };
     case "AI_GENERATED":
       return {
         label: "AI Generated",
         icon: Sparkles,
-        className: "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100",
+        className: "bg-[#FFF4ED] text-[#D97706] border-[#F0CDBA] hover:bg-[#FFE8DE]",
       };
     case "DERIVED_FROM_SOURCE":
       return {
         label: "Derived from Source Data",
         icon: Calculator,
-        className: "bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100",
+        className: "bg-[#F1EEEA] text-[#30302E] border-[#E7E2DC] hover:bg-[#EAE7E2]",
       };
     case "USER_VERIFIED":
       return {
         label: "Verified by User",
         icon: ShieldCheck,
-        className: "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 ring-1 ring-emerald-400",
+        className: "bg-[#E6F7F2] text-[#059669] border-[#A7F3D0] hover:bg-[#D1F2E9]",
       };
     default:
       return {
         label: "Unknown Origin",
         icon: FileText,
-        className: "bg-slate-100 text-slate-700 border-slate-200",
+        className: "bg-[#F1EEEA] text-[#777875] border-[#E7E2DC]",
       };
   }
 }
-

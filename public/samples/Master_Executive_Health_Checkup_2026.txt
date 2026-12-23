@@ -1,0 +1,35 @@
+APOLLO CLINICAL DIAGNOSTICS - EXECUTIVE FULL BODY CHECKUP
+PATIENT: Synthetic Demo Patient | DATE: 2026-09-12 | REQUISITION: EXEC-8902
+
+==================== 1. HEMATOLOGY (CBC) ====================
+Hemoglobin (HGB)               13.8      g/dL        12.0 - 15.5
+White Blood Cell (WBC)         7.2       x10^3/uL    4.5 - 11.0
+Platelet Count                 220       x10^3/uL    150 - 450
+ESR                            14        mm/hr       0 - 20
+
+==================== 2. LIVER FUNCTION (LFT) ====================
+Total Bilirubin                0.8       mg/dL       0.2 - 1.2
+SGOT / AST                     24        U/L         10 - 40
+SGPT / ALT                     31        U/L         7 - 56
+Alkaline Phosphatase (ALP)     78        U/L         44 - 147
+Serum Albumin                  4.2       g/dL        3.5 - 5.0
+
+==================== 3. KIDNEY FUNCTION & ELECTROLYTES ====================
+Blood Urea Nitrogen (BUN)      14        mg/dL       7 - 20
+Serum Creatinine               0.85      mg/dL       0.6 - 1.2
+Uric Acid                      5.2       mg/dL       3.5 - 7.2
+Serum Sodium                   141       mmol/L      136 - 145
+Serum Potassium                4.1       mmol/L      3.5 - 5.1
+
+==================== 4. LIPID PROFILE ====================
+Total Cholesterol              185       mg/dL       < 200
+HDL Cholesterol                52        mg/dL       > 40
+LDL Cholesterol                108       mg/dL       < 100
+Triglycerides                  125       mg/dL       < 150
+
+==================== 5. THYROID PROFILE ====================
+TSH                            2.4       uIU/mL      0.45 - 4.50
+
+==================== 6. RESTING 12-LEAD ECG ====================
+Vent. Rate: 72 bpm | PR: 160 ms | QRS: 86 ms | QTc: 418 ms | Rhythm: Normal Sinus Rhythm
+Conclusion: Normal 12-lead electrocardiogram.

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { LabResult } from "@/lib/types";
 import { evaluateReferenceStatus } from "@/lib/rangeEngine";
@@ -71,38 +73,43 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({ item, onCl
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-headline"
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#30302E]/30 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in-glide"
     >
-      <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-[24px] max-w-lg w-full shadow-inner-modal border border-[#E7E2DC] overflow-hidden">
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Edit3 className="w-5 h-5 text-sky-600" aria-hidden="true" />
-            <h3 id="modal-headline" className="font-bold text-slate-900 text-base">
-              Human Review & Verification
-            </h3>
+        <div className="px-6 py-5 bg-[#FAF8F5] border-b border-[#E7E2DC] flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-[14px] bg-[#DDF5F7] flex items-center justify-center text-[#006C78]">
+              <Edit3 className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 id="modal-headline" className="font-bold text-[#30302E] text-base tracking-tight">
+                Human Review & Clinical Verification
+              </h3>
+              <p className="text-xs text-[#777875]">Inspect source extraction and calibrate clinical bounds</p>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition"
+            className="text-[#777875] hover:text-[#30302E] p-1.5 rounded-full hover:bg-[#F1EEEA] transition-colors"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSave} className="p-6 space-y-4 text-sm">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-900">
-            <ShieldAlert className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
-            <p>
-              AI extraction is treated as draft evidence. Verifying this record will update its provenance to <strong>Verified by User</strong> and preserve an immutable audit trail of corrections.
+        <form onSubmit={handleSave} className="p-6 space-y-4 text-xs">
+          <div className="bg-[#FFF4ED] border border-[#FFE0D0] rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-[#4A3528]">
+            <ShieldAlert className="w-4 h-4 text-[#D97706] mt-0.5 flex-shrink-0" aria-hidden="true" />
+            <p className="leading-relaxed">
+              AI extraction is treated as draft evidence. Verifying this record updates its provenance to <strong>Verified by User</strong> and preserves an immutable audit trail.
             </p>
           </div>
 
           <div>
-            <label htmlFor="edit-test-name" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="edit-test-name" className="block text-xs font-semibold text-[#30302E] mb-1.5">
               Test Name
             </label>
             <input
@@ -111,14 +118,14 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({ item, onCl
               required
               value={testName}
               onChange={(e) => setTestName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-[#FAF8F5] text-[#30302E] text-xs font-medium focus:bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="edit-value" className="block text-xs font-semibold text-slate-700 mb-1">
-                Value <span className="text-slate-400 font-normal">(Raw / Extracted)</span>
+              <label htmlFor="edit-value" className="block text-xs font-semibold text-[#30302E] mb-1.5">
+                Value <span className="text-[#777875] font-normal">(Raw / Measured)</span>
               </label>
               <input
                 id="edit-value"
@@ -126,11 +133,11 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({ item, onCl
                 required
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-[#FAF8F5] text-[#30302E] text-xs font-mono font-bold focus:bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="edit-unit" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-unit" className="block text-xs font-semibold text-[#30302E] mb-1.5">
                 Unit
               </label>
               <input
@@ -139,73 +146,70 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({ item, onCl
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 placeholder="e.g. g/dL, mg/dL"
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-[#FAF8F5] text-[#30302E] text-xs focus:bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label htmlFor="edit-range" className="block text-xs font-semibold text-slate-700">
+            <div className="flex items-center justify-between mb-1.5">
+              <label htmlFor="edit-ref-range" className="block text-xs font-semibold text-[#30302E]">
                 Source Reference Range
               </label>
-              <span className="text-[11px] text-slate-500">Leave blank if not on report</span>
+              <span className="text-[10px] text-[#777875]">Strictly from physical report</span>
             </div>
             <input
-              id="edit-range"
+              id="edit-ref-range"
               type="text"
+              placeholder="e.g. 12.0 - 15.5 or < 200"
               value={referenceRange}
               onChange={(e) => setReferenceRange(e.target.value)}
-              placeholder="e.g. 12.0 - 15.5 or leave empty"
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-[#FAF8F5] text-[#30302E] text-xs font-mono focus:bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
-              *If source report did not contain a range, keep this blank. MedLens will mark it as <em>Not provided</em>.
-            </p>
           </div>
 
           <div>
-            <label htmlFor="edit-obs" className="block text-xs font-semibold text-slate-700 mb-1">
-              Observations / Pathologist Notes
+            <label htmlFor="edit-observation" className="block text-xs font-semibold text-[#30302E] mb-1.5">
+              Reviewer Notes / Clinical Observation
             </label>
             <input
-              id="edit-obs"
+              id="edit-observation"
               type="text"
+              placeholder="Optional notes regarding sample hemolysis, patient fasting state, etc."
               value={observation}
               onChange={(e) => setObservation(e.target.value)}
-              placeholder="Optional notes or morphological comments"
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-[#FAF8F5] text-[#30302E] text-xs focus:bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label htmlFor="edit-verifier" className="block text-xs font-semibold text-slate-700 mb-1">
-              Reviewer Name / Role
+            <label htmlFor="edit-verifier" className="block text-xs font-semibold text-[#30302E] mb-1.5">
+              Verifier Identity
             </label>
             <input
               id="edit-verifier"
               type="text"
               value={verifierName}
               onChange={(e) => setVerifierName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E2DC] bg-[#FAF8F5] text-[#30302E] text-xs focus:bg-white focus:ring-2 focus:ring-[#86DFF0] focus:border-[#006C78] focus:outline-none transition-colors"
             />
           </div>
 
-          {/* Modal Actions */}
-          <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+          {/* Modal Footer Actions */}
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#E7E2DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition"
+              className="px-4 py-2 rounded-full border border-[#E7E2DC] text-[#777875] hover:text-[#30302E] hover:bg-[#FAF8F5] text-xs font-semibold transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm transition focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#006C78] hover:bg-[#075B68] text-white text-xs font-bold shadow-xs transition-colors"
             >
-              <Check className="w-4 h-4" aria-hidden="true" />
-              Save & Mark Verified
+              <Check className="w-4 h-4" />
+              <span>Verify & Save</span>
             </button>
           </div>
         </form>
@@ -213,4 +217,3 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({ item, onCl
     </div>
   );
 };
-

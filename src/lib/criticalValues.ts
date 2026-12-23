@@ -1,4 +1,4 @@
-﻿import { LabResult } from "./types";
+import { LabResult } from "./types";
 
 export interface CriticalFinding {
   testName: string;
@@ -186,6 +186,92 @@ export function evaluateCriticalFinding(
         level: "CRITICAL_HIGH",
         thresholdDescription: "> 30.0 x10^3/uL",
         clinicalContext: "WBC count above 30.0 x10^3/uL represents extreme leukocytosis requiring prompt clinical investigation.",
+      };
+    }
+  }
+
+  // 8. Cardiac ECG: Heart Rate — Critical Alert: < 40 bpm or > 150 bpm
+  if (name.includes("heart rate") || name.includes("vent. rate") || name === "pulse" || name === "hr") {
+    if (numericVal < 40) {
+      return {
+        testName,
+        value: `${numericVal}`,
+        numericValue: numericVal,
+        unit: unit || "bpm",
+        level: "CRITICAL_LOW",
+        thresholdDescription: "< 40 bpm",
+        clinicalContext: "Severe resting bradycardia (< 40 bpm) warrants urgent clinical rhythm evaluation.",
+      };
+    }
+    if (numericVal > 150) {
+      return {
+        testName,
+        value: `${numericVal}`,
+        numericValue: numericVal,
+        unit: unit || "bpm",
+        level: "CRITICAL_HIGH",
+        thresholdDescription: "> 150 bpm",
+        clinicalContext: "Severe resting tachycardia (> 150 bpm) requires prompt clinical correlation for supraventricular or ventricular rhythm disturbances.",
+      };
+    }
+  }
+
+  // 9. Cardiac ECG: QTc Interval — Critical Alert: > 500 ms
+  if (name.includes("qtc") || name.includes("corrected qt")) {
+    if (numericVal > 500) {
+      return {
+        testName,
+        value: `${numericVal}`,
+        numericValue: numericVal,
+        unit: unit || "ms",
+        level: "CRITICAL_HIGH",
+        thresholdDescription: "> 500 ms",
+        clinicalContext: "Markedly prolonged QTc interval (> 500 ms) carries heightened risk of ventricular arrhythmias (e.g. Torsades de Pointes) and requires urgent physician review.",
+      };
+    }
+  }
+
+  // 10. Cardiac Biomarkers: Troponin — Panic elevation
+  if (name.includes("troponin")) {
+    if (numericVal > 0.1 || (unit.toLowerCase().includes("ng/l") && numericVal > 100)) {
+      return {
+        testName,
+        value: `${numericVal}`,
+        numericValue: numericVal,
+        unit: unit || "ng/mL",
+        level: "CRITICAL_HIGH",
+        thresholdDescription: "> 0.1 ng/mL",
+        clinicalContext: "Elevated cardiac troponin indicates acute myocardial injury requiring immediate clinical triage.",
+      };
+    }
+  }
+
+  // 11. Coagulation: PT / INR — Panic: > 5.0
+  if (name.includes("inr") || name.includes("international normalized ratio")) {
+    if (numericVal > 5.0) {
+      return {
+        testName,
+        value: `${numericVal}`,
+        numericValue: numericVal,
+        unit: unit || "",
+        level: "CRITICAL_HIGH",
+        thresholdDescription: "> 5.0",
+        clinicalContext: "INR exceeding 5.0 indicates severe anticoagulation with high spontaneous hemorrhage risk.",
+      };
+    }
+  }
+
+  // 12. Renal: Creatinine — Panic: > 5.0 mg/dL
+  if (name.includes("creatinine") && !name.includes("clearance")) {
+    if (numericVal > 5.0) {
+      return {
+        testName,
+        value: `${numericVal}`,
+        numericValue: numericVal,
+        unit: unit || "mg/dL",
+        level: "CRITICAL_HIGH",
+        thresholdDescription: "> 5.0 mg/dL",
+        clinicalContext: "Creatinine above 5.0 mg/dL represents severe acute renal impairment requiring nephrology evaluation.",
       };
     }
   }

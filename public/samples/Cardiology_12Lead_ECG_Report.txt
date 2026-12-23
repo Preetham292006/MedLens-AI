@@ -1,0 +1,18 @@
+METROPOLITAN CARDIOLOGY INSTITUTE - RESTING 12-LEAD ECG
+PATIENT: Synthetic Demo Patient | DATE: 2026-09-10 | TIME: 08:42:15
+DEVICE: MAC 5500 HD Resting ECG System | DEPT: Cardiology Electrophysiology
+SPEED: 25 mm/s | GAIN: 10 mm/mV | FILTER: 0.05-150 Hz | LEADS: 12 Standard
+
+ELECTROPHYSIOLOGY MEASUREMENTS:
+Vent. Rate:        78 bpm
+PR Interval:       156 ms
+QRS Duration:      88 ms
+QT / QTc:          394 / 432 ms
+P - QRS - T Axes:  54 42 38 deg
+
+Rhythm: Normal Sinus Rhythm
+
+DIAGNOSTIC INTERPRETATION:
+Normal sinus rhythm with normal PR and QRS conduction. Normal axis.
+Normal electrocardiogram. No acute ST-T elevation or ischemic depression.
+Confirmed electronically by automated Marquette 12SL ECG analysis program.

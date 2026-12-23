@@ -500,6 +500,329 @@ Observations: Critical alert telephone notification dispatched to clinical floor
         isVerified: false,
       },
     ],
-  }
+  },
+  {
+    id: "report-ecg-12lead",
+    title: "5. 12-Lead Resting Electrocardiogram (ECG) Report (Cardiac Electrophysiology)",
+    category: "Cardiology",
+    hasReferenceRanges: true,
+    sourceDocumentName: "Cardiology_12Lead_ECG_Report.txt",
+    rawReportText: `METROPOLITAN CARDIOLOGY INSTITUTE - RESTING 12-LEAD ECG
+PATIENT: Synthetic Demo Patient | DATE: 2026-09-10
+DEVICE: MAC 5500 HD Resting ECG System | SPEED: 25 mm/s | GAIN: 10 mm/mV | FILTER: 0.05-150 Hz
+
+ELECTROPHYSIOLOGY MEASUREMENTS:
+Vent. Rate:        78 bpm
+PR Interval:       156 ms
+QRS Duration:      88 ms
+QT / QTc:          394 / 432 ms
+P - QRS - T Axes:  54 42 38 deg
+
+Rhythm: Normal Sinus Rhythm
+
+DIAGNOSTIC INTERPRETATION:
+Normal sinus rhythm with normal PR and QRS conduction. Normal axis.
+Normal electrocardiogram. No acute ST-T changes.`,
+    expectedResults: [
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "Heart Rate",
+        value: "78",
+        numericValue: 78,
+        unit: "bpm",
+        referenceRange: "60 - 100 bpm",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Cardiology_12Lead_ECG_Report.txt",
+        date: "2026-09-10",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "PR Interval",
+        value: "156",
+        numericValue: 156,
+        unit: "ms",
+        referenceRange: "120 - 200 ms",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Cardiology_12Lead_ECG_Report.txt",
+        date: "2026-09-10",
+        confidence: 0.97,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "QRS Duration",
+        value: "88",
+        numericValue: 88,
+        unit: "ms",
+        referenceRange: "60 - 110 ms",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Cardiology_12Lead_ECG_Report.txt",
+        date: "2026-09-10",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "QT Interval",
+        value: "394",
+        numericValue: 394,
+        unit: "ms",
+        referenceRange: "350 - 450 ms",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Cardiology_12Lead_ECG_Report.txt",
+        date: "2026-09-10",
+        confidence: 0.95,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "QTc (Corrected)",
+        value: "432",
+        numericValue: 432,
+        unit: "ms",
+        referenceRange: "< 450 ms (M) / < 460 ms (F)",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Cardiology_12Lead_ECG_Report.txt",
+        date: "2026-09-10",
+        confidence: 0.97,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "Rhythm",
+        value: "Normal Sinus Rhythm",
+        numericValue: null,
+        unit: "",
+        referenceRange: "Sinus Rhythm",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Cardiology_12Lead_ECG_Report.txt",
+        date: "2026-09-10",
+        confidence: 0.96,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+    ],
+  },
+  {
+    id: "report-complete-checkup",
+    title: "6. Master Executive Health Checkup Package (CBC + LFT + KFT + Lipid + ECG)",
+    category: "Full Body Checkup",
+    hasReferenceRanges: true,
+    sourceDocumentName: "Master_Executive_Health_Checkup_2026.txt",
+    rawReportText: `APOLLO CLINICAL DIAGNOSTICS - EXECUTIVE FULL BODY CHECKUP
+PATIENT: Synthetic Demo Patient | DATE: 2026-09-12 | REQUISITION: EXEC-8902
+
+==================== 1. HEMATOLOGY (CBC) ====================
+Hemoglobin (HGB)               13.8      g/dL        12.0 - 15.5
+White Blood Cell (WBC)         7.2       x10^3/uL    4.5 - 11.0
+Platelet Count                 220       x10^3/uL    150 - 450
+ESR                            14        mm/hr       0 - 20
+
+==================== 2. LIVER FUNCTION (LFT) ====================
+Total Bilirubin                0.8       mg/dL       0.2 - 1.2
+SGOT / AST                     24        U/L         10 - 40
+SGPT / ALT                     31        U/L         7 - 56
+Alkaline Phosphatase (ALP)     78        U/L         44 - 147
+Serum Albumin                  4.2       g/dL        3.5 - 5.0
+
+==================== 3. KIDNEY FUNCTION & ELECTROLYTES ====================
+Blood Urea Nitrogen (BUN)      14        mg/dL       7 - 20
+Serum Creatinine               0.85      mg/dL       0.6 - 1.2
+Uric Acid                      5.2       mg/dL       3.5 - 7.2
+Serum Sodium                   141       mmol/L      136 - 145
+Serum Potassium                4.1       mmol/L      3.5 - 5.1
+
+==================== 4. LIPID PROFILE ====================
+Total Cholesterol              185       mg/dL       < 200
+HDL Cholesterol                52        mg/dL       > 40
+LDL Cholesterol                108       mg/dL       < 100
+Triglycerides                  125       mg/dL       < 150
+
+==================== 5. THYROID PROFILE ====================
+TSH                            2.4       uIU/mL      0.45 - 4.50
+
+==================== 6. RESTING 12-LEAD ECG ====================
+Vent. Rate: 72 bpm | PR: 160 ms | QRS: 86 ms | QTc: 418 ms | Rhythm: Normal Sinus Rhythm
+Conclusion: Normal 12-lead electrocardiogram.`,
+    expectedResults: [
+      {
+        panelCategory: "Hematology",
+        testName: "Hemoglobin (HGB)",
+        value: "13.8",
+        numericValue: 13.8,
+        unit: "g/dL",
+        referenceRange: "12.0 - 15.5",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Master_Executive_Health_Checkup_2026.txt",
+        date: "2026-09-12",
+        confidence: 0.99,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Liver Function",
+        testName: "SGPT / ALT",
+        value: "31",
+        numericValue: 31,
+        unit: "U/L",
+        referenceRange: "7 - 56",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Master_Executive_Health_Checkup_2026.txt",
+        date: "2026-09-12",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Kidney Function",
+        testName: "Serum Creatinine",
+        value: "0.85",
+        numericValue: 0.85,
+        unit: "mg/dL",
+        referenceRange: "0.6 - 1.2",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Master_Executive_Health_Checkup_2026.txt",
+        date: "2026-09-12",
+        confidence: 0.99,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Lipid Profile",
+        testName: "LDL Cholesterol",
+        value: "108",
+        numericValue: 108,
+        unit: "mg/dL",
+        referenceRange: "< 100",
+        referenceStatus: "HIGH",
+        sourceReportName: "Master_Executive_Health_Checkup_2026.txt",
+        date: "2026-09-12",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Thyroid Profile",
+        testName: "TSH",
+        value: "2.4",
+        numericValue: 2.4,
+        unit: "uIU/mL",
+        referenceRange: "0.45 - 4.50",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Master_Executive_Health_Checkup_2026.txt",
+        date: "2026-09-12",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Cardiac Electrophysiology (ECG)",
+        testName: "Heart Rate",
+        value: "72",
+        numericValue: 72,
+        unit: "bpm",
+        referenceRange: "60 - 100 bpm",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Master_Executive_Health_Checkup_2026.txt",
+        date: "2026-09-12",
+        confidence: 0.97,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+    ],
+  },
+  {
+    id: "report-urine-routine",
+    title: "7. Urinalysis & Urine Microscopy Examination",
+    category: "Urinalysis",
+    hasReferenceRanges: true,
+    sourceDocumentName: "Labcorp_Urinalysis_Complete.txt",
+    rawReportText: `LABCORP CLINICAL URINALYSIS REPORT
+DATE: 2026-09-14 | SPECIMEN: Clean Catch Midstream Urine
+
+TEST NAME               VALUE           REFERENCE INTERVAL
+------------------------------------------------------------
+Color                   Pale Yellow     Pale Yellow / Straw
+Clarity                 Clear           Clear
+Specific Gravity        1.018           1.005 - 1.030
+pH                      6.0             5.0 - 8.0
+Protein                 Negative        Negative
+Glucose (Sugar)         Negative        Negative
+Ketones                 Negative        Negative
+Bilirubin               Negative        Negative
+Leukocyte Esterase      Negative        Negative
+Nitrite                 Negative        Negative
+
+MICROSCOPIC EXAMINATION:
+RBC                     0 - 1 /HPF      0 - 2 /HPF
+WBC (Pus Cells)         1 - 2 /HPF      0 - 5 /HPF
+Epithelial Cells        Few             Occasional
+Bacteria                None seen       None seen`,
+    expectedResults: [
+      {
+        panelCategory: "Urinalysis Routine",
+        testName: "Specific Gravity",
+        value: "1.018",
+        numericValue: 1.018,
+        unit: "",
+        referenceRange: "1.005 - 1.030",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Labcorp_Urinalysis_Complete.txt",
+        date: "2026-09-14",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Urinalysis Routine",
+        testName: "pH",
+        value: "6.0",
+        numericValue: 6.0,
+        unit: "",
+        referenceRange: "5.0 - 8.0",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Labcorp_Urinalysis_Complete.txt",
+        date: "2026-09-14",
+        confidence: 0.98,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Urinalysis Routine",
+        testName: "Protein",
+        value: "Negative",
+        numericValue: null,
+        unit: "",
+        referenceRange: "Negative",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Labcorp_Urinalysis_Complete.txt",
+        date: "2026-09-14",
+        confidence: 0.99,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+      {
+        panelCategory: "Urine Microscopy",
+        testName: "WBC (Pus Cells)",
+        value: "1 - 2",
+        numericValue: 2,
+        unit: "/HPF",
+        referenceRange: "0 - 5 /HPF",
+        referenceStatus: "NORMAL",
+        sourceReportName: "Labcorp_Urinalysis_Complete.txt",
+        date: "2026-09-14",
+        confidence: 0.97,
+        provenance: "REPORT_EXTRACTED",
+        isVerified: false,
+      },
+    ],
+  },
 ];
 

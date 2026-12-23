@@ -1,30 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F8F5F1;
+  --foreground: #30302E;
+  --primary-teal: #006C78;
+  --deep-teal: #075B68;
+  --soft-cyan: #86DFF0;
+  --pale-cyan: #DDF5F7;
+  --charcoal: #30302E;
+  --secondary-text: #777875;
+  --border: #E7E2DC;
+  --surface: #F1EEEA;
+  --subtle-surface: #EAE7E2;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F8F5F1;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--background);
+  font-family: 'Plus Jakarta Sans', 'Manrope', 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessibility Focus Rings */
+/* Tabular numerals for medical data & measurements */
+.tabular-nums, .font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Accessibility Focus Rings (Teal) */
 :focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid #006C78;
   outline-offset: 2px;
 }
 
-/* Print Styles for Clinical Brief Export */
+/* Custom Soft Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1EEEA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D7D2CB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B2AA;
+}
+
+/* ECG Calibrated Millimetric Grid Paper */
+.ecg-grid-canvas {
+  background-color: #FFFDFB;
+  background-image: 
+    linear-gradient(to right, rgba(231, 226, 220, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(231, 226, 220, 0.45) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 108, 120, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 108, 120, 0.08) 1px, transparent 1px);
+  background-size: 8px 8px, 8px 8px, 40px 40px, 40px 40px;
+}
+
+/* Print Styles for Clinical Brief & Medical Reports */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
   body {
-    background: #ffffff;
-    color: #000000;
+    background: #ffffff !important;
+    color: #30302E !important;
   }
   .no-print {
     display: none !important;
@@ -32,38 +89,24 @@ body {
   .print-only {
     display: block !important;
   }
-}
-
-/* Dynamic Scanline Animation for MedLens Intro */
-@keyframes scan {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
+  tr, .break-inside-avoid, table {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }
 
-/* Subtle Entry Shimmer Bar on Top of Navigation */
-@keyframes entryShimmer {
+/* Gentle entry transition for elements */
+@keyframes fadeInGlide {
   0% {
     opacity: 0;
-    transform: scaleX(0.2);
-  }
-  40% {
-    opacity: 1;
-    transform: scaleX(1);
+    transform: translateY(8px);
   }
   100% {
-    opacity: 0;
-    transform: scaleX(1);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.animate-fade-in-glide {
+  animation: fadeInGlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

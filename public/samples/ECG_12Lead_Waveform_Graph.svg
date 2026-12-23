@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="1000" height="650" style="background-color: #fff9f9;">
+  <defs>
+    <!-- 1mm fine grid pattern -->
+    <pattern id="minorGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ffcccc" stroke-width="0.5"/>
+    </pattern>
+    <!-- 5mm major grid pattern -->
+    <pattern id="majorGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <rect width="50" height="50" fill="url(#minorGrid)"/>
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#fca5a5" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Millimeter Grid -->
+  <rect width="1000" height="650" fill="url(#majorGrid)" />
+
+  <!-- Top Metadata Banner -->
+  <rect x="15" y="15" width="970" height="40" fill="#ffffff" opacity="0.9" rx="4" stroke="#e2e8f0"/>
+  <text x="30" y="38" font-family="monospace" font-size="12" font-weight="bold" fill="#0f172a">METROPOLITAN CARDIOLOGY CLINIC &bull; 12-LEAD RESTING ECG</text>
+  <text x="420" y="38" font-family="monospace" font-size="11" fill="#475569">Vent Rate: 78 bpm &bull; PR: 156 ms &bull; QRS: 88 ms &bull; QT/QTc: 394/432 ms &bull; Axes: 54/42/38</text>
+  <text x="880" y="38" font-family="monospace" font-size="11" font-weight="bold" fill="#0284c7">25mm/s  10mm/mV</text>
+
+  <!-- Standard Calibration Pulse: 1mV (10mm) and 200ms (5mm) -->
+  <g stroke="#0f172a" stroke-width="1.8" fill="none">
+    <path d="M 30 110 L 40 110 L 40 60 L 60 60 L 60 110 L 70 110"/>
+  </g>
+  <text x="75" y="112" font-family="monospace" font-size="10" fill="#64748b">1.0 mV</text>
+
+  <!-- Lead Waveforms Template Path Defs -->
+  <!-- Lead I -->
+  <g transform="translate(40, 100)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">I</text>
+    <path d="M 0 0 L 30 0 Q 38 -8 44 0 L 60 0 L 65 5 L 72 -45 L 78 15 L 82 0 L 105 0 Q 118 -18 132 0 L 170 0 Q 178 -8 184 0 L 200 0 L 205 5 L 212 -45 L 218 15 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead aVR -->
+  <g transform="translate(280, 100)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">aVR</text>
+    <path d="M 0 0 L 30 0 Q 38 8 44 0 L 60 0 L 65 -5 L 72 45 L 78 -15 L 82 0 L 105 0 Q 118 18 132 0 L 170 0 Q 178 8 184 0 L 200 0 L 205 -5 L 212 45 L 218 -15 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead V1 -->
+  <g transform="translate(520, 100)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">V1</text>
+    <path d="M 0 0 L 30 0 Q 38 -5 44 0 L 60 0 L 65 8 L 70 -12 L 78 40 L 82 0 L 105 0 Q 118 10 132 0 L 170 0 Q 178 -5 184 0 L 200 0 L 205 8 L 210 -12 L 218 40 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead V4 -->
+  <g transform="translate(760, 100)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">V4</text>
+    <path d="M 0 0 L 30 0 Q 38 -8 44 0 L 60 0 L 63 6 L 72 -55 L 79 12 L 83 0 L 105 0 Q 118 -22 132 0 L 170 0 Q 178 -8 184 0 L 200 0 L 203 6 L 212 -55 L 219 12 L 223 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Row 2: Lead II, aVL, V2, V5 -->
+  <!-- Lead II -->
+  <g transform="translate(40, 220)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">II</text>
+    <path d="M 0 0 L 30 0 Q 38 -10 44 0 L 60 0 L 64 6 L 72 -60 L 78 18 L 83 0 L 105 0 Q 118 -22 132 0 L 170 0 Q 178 -10 184 0 L 200 0 L 204 6 L 212 -60 L 218 18 L 223 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead aVL -->
+  <g transform="translate(280, 220)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">aVL</text>
+    <path d="M 0 0 L 30 0 Q 38 -6 44 0 L 60 0 L 65 4 L 72 -30 L 78 10 L 82 0 L 105 0 Q 118 -12 132 0 L 170 0 Q 178 -6 184 0 L 200 0 L 205 4 L 212 -30 L 218 10 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead V2 -->
+  <g transform="translate(520, 220)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">V2</text>
+    <path d="M 0 0 L 30 0 Q 38 -6 44 0 L 60 0 L 64 8 L 71 -25 L 78 50 L 83 0 L 105 0 Q 118 -16 132 0 L 170 0 Q 178 -6 184 0 L 200 0 L 204 8 L 211 -25 L 218 50 L 223 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead V5 -->
+  <g transform="translate(760, 220)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">V5</text>
+    <path d="M 0 0 L 30 0 Q 38 -8 44 0 L 60 0 L 64 6 L 72 -50 L 78 12 L 82 0 L 105 0 Q 118 -20 132 0 L 170 0 Q 178 -8 184 0 L 200 0 L 204 6 L 212 -50 L 218 12 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Row 3: Lead III, aVF, V3, V6 -->
+  <!-- Lead III -->
+  <g transform="translate(40, 340)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">III</text>
+    <path d="M 0 0 L 30 0 Q 38 -6 44 0 L 60 0 L 65 4 L 72 -35 L 78 12 L 82 0 L 105 0 Q 118 -14 132 0 L 170 0 Q 178 -6 184 0 L 200 0 L 205 4 L 212 -35 L 218 12 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead aVF -->
+  <g transform="translate(280, 340)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">aVF</text>
+    <path d="M 0 0 L 30 0 Q 38 -8 44 0 L 60 0 L 64 6 L 72 -48 L 78 15 L 82 0 L 105 0 Q 118 -18 132 0 L 170 0 Q 178 -8 184 0 L 200 0 L 204 6 L 212 -48 L 218 15 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead V3 -->
+  <g transform="translate(520, 340)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">V3</text>
+    <path d="M 0 0 L 30 0 Q 38 -8 44 0 L 60 0 L 64 6 L 72 -45 L 78 30 L 82 0 L 105 0 Q 118 -18 132 0 L 170 0 Q 178 -8 184 0 L 200 0 L 204 6 L 212 -45 L 218 30 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lead V6 -->
+  <g transform="translate(760, 340)">
+    <text x="0" y="-15" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">V6</text>
+    <path d="M 0 0 L 30 0 Q 38 -7 44 0 L 60 0 L 64 5 L 72 -42 L 78 10 L 82 0 L 105 0 Q 118 -16 132 0 L 170 0 Q 178 -7 184 0 L 200 0 L 204 5 L 212 -42 L 218 10 L 222 0 L 245 0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Bottom Row: Long Rhythm Strip Lead II -->
+  <g transform="translate(40, 500)">
+    <rect x="-10" y="-30" width="940" height="110" fill="#ffffff" fill-opacity="0.3" stroke="#cbd5e1" stroke-dasharray="3,3" rx="4"/>
+    <text x="0" y="-10" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">II (Long Rhythm Strip)</text>
+    <path d="M 0 20 
+             L 30 20 Q 38 10 44 20 L 60 20 L 64 26 L 72 -40 L 78 38 L 83 20 L 105 20 Q 118 -2 132 20 
+             L 170 20 Q 178 10 184 20 L 200 20 L 204 26 L 212 -40 L 218 38 L 223 20 L 245 20 Q 258 -2 272 20 
+             L 310 20 Q 318 10 324 20 L 340 20 L 344 26 L 352 -40 L 358 38 L 363 20 L 385 20 Q 398 -2 412 20 
+             L 450 20 Q 458 10 464 20 L 480 20 L 484 26 L 492 -40 L 498 38 L 503 20 L 525 20 Q 538 -2 552 20 
+             L 590 20 Q 598 10 604 20 L 620 20 L 624 26 L 632 -40 L 638 38 L 643 20 L 665 20 Q 678 -2 692 20 
+             L 730 20 Q 738 10 744 20 L 760 20 L 764 26 L 772 -40 L 778 38 L 783 20 L 805 20 Q 818 -2 832 20 
+             L 870 20 Q 878 10 884 20 L 900 20" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  </g>
+
+  <!-- Footer Diagnostic Impression -->
+  <rect x="15" y="595" width="970" height="40" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+  <text x="30" y="620" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Diagnostic Impression:</text>
+  <text x="180" y="620" font-family="sans-serif" font-size="11" fill="#334155">Normal sinus rhythm with normal conduction intervals. No diagnostic ST-T segment abnormalities detected.</text>
+</svg>
